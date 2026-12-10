@@ -6,14 +6,12 @@ The whole site is `index.html`: inline CSS and JavaScript, base64-embedded image
 
 ## Waitlist form
 
-The page includes a Netlify Form named `waitlist`. Keep both of these:
+The page includes a Netlify Form named `waitlist`. The `<form>` has `data-netlify="true"` and `netlify-honeypot="bot-field"` so Netlify detects it at deploy time and treats `bot-field` as the honeypot. Keep both of these as well:
 
 - the hidden field `<input type="hidden" name="form-name" value="waitlist">`
 - the inline script that cancels the browser submit and `POST`s the form to `/` as `application/x-www-form-urlencoded` (`URLSearchParams` of `FormData`)
 
-Netlify files the submission under the `form-name` value. Removing or renaming that field, or replacing the submit script, drops waitlist sign-ups.
-
-This file is the HTML currently served at ovivahealth.com. Netlify removes a `data-netlify` attribute from the response after detection, so this copy has the hidden `form-name` field and no `data-netlify` attribute. A new deploy only registers the form if the published HTML includes `data-netlify="true"` (or a `netlify` attribute). If submissions stop after linking this repo, add that attribute on the `<form>` and keep the hidden field and the submit script.
+Netlify files the submission under the `form-name` value. Removing `data-netlify`, the honeypot attribute, that hidden field, or the submit script drops waitlist sign-ups. Netlify strips `data-netlify` from the response it serves after detection; the attribute still has to stay in this file.
 
 ## Preview locally
 
