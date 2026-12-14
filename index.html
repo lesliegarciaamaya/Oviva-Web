@@ -33,6 +33,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .wl-thanks p{margin:0;font-size:1.05rem;line-height:1.6;color:#4A3540}
 .wl-thanks .wl-thanks-title{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;color:#2A1A22}
 @media (max-width:640px){header nav{gap:16px!important}section,footer,header{padding-left:20px!important;padding-right:20px!important}}
+.mission{position:relative;margin:0;max-width:36rem;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.4;letter-spacing:-0.012em;color:#2A1A22;text-wrap:pretty}
+.mission-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.mission-static{display:none}
+.mission-cycle{display:inline-grid;align-items:baseline;justify-items:start;vertical-align:baseline}
+.mission-word{grid-area:1/1;font-style:italic;font-weight:400;color:#C2604A;white-space:nowrap;padding-right:0.06em;opacity:0;transform:translateY(.2em);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.mission-word.is-active{opacity:1;transform:none}
+.mission-word.is-exit{opacity:0;transform:translateY(-.2em)}
+@media (prefers-reduced-motion:reduce){
+.mission-static{display:inline;font-style:italic;font-weight:400;color:#C2604A}
+.mission-cycle{display:none}
+.mission-word{transition:none;transform:none}
+}
 </style>
 
 </head>
@@ -57,7 +69,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <section id="top" style="max-width: none; margin: 0; padding: 48px 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.75rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.025em; color: #2A1A22">Specialized <span style="color: #C2604A">mental health care</span> for women during&nbsp;<em style="font-style: italic; color: #2A1A22">pivotal life stages.</em></h1>
-<p style="margin: 0; max-width: 36rem; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.4; letter-spacing: -0.012em; color: #2A1A22; text-wrap: pretty">Oviva connects you to specialists, your peer community and an always-on AI coach to help you <span style="color: rgb(194, 96, 74); font-weight: 600">thrive through uncertainty</span>, <em style="font-style: italic; font-weight: 300; color: #2A1A22">not just white-knuckle it.</em></p>
+<p class="mission">
+<span class="mission-sr">Oviva connects you to mental health specialists, a peer community of women also walking in your shoes and an always on AI-coach to support you in having the healthiest emotional experience as you navigate fertility, pregnancy, postpartum, or perimenopause.</span>
+<span class="mission-visual" aria-hidden="true">Oviva connects you to mental health specialists, a peer community of women also walking in your shoes and an always on AI-coach to support you in having the healthiest emotional experience as you navigate <span class="mission-static">fertility, pregnancy, postpartum, or perimenopause.</span><span class="mission-cycle"><span class="mission-word is-active">fertility.</span><span class="mission-word">pregnancy.</span><span class="mission-word">postpartum.</span><span class="mission-word">perimenopause.</span></span></span>
+</p>
 <div aria-hidden="true" style="width: 72px; height: 2px; border-radius: 2px; background: #F4A08A"></div>
 
 </div>
@@ -141,6 +156,28 @@ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlenco
 .then(function(r){if(!r.ok)throw new Error(r.status);f.hidden=true;document.getElementById('wl-thanks').hidden=false;})
 .catch(function(){btn.disabled=false;btn.textContent='Join the waitlist';msg.textContent='Something went wrong. Please try again in a moment.';});
 });
+})();
+</script>
+<script>
+(function () {
+  var cycle = document.querySelector('.mission-cycle');
+  if (!cycle || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var words = cycle.querySelectorAll('.mission-word');
+  if (words.length < 2) return;
+  var index = 0;
+  window.setInterval(function () {
+    var current = words[index];
+    var next = (index + 1) % words.length;
+    var incoming = words[next];
+    current.classList.remove('is-active');
+    current.classList.add('is-exit');
+    incoming.style.transition = 'none';
+    incoming.classList.remove('is-exit');
+    void incoming.offsetWidth;
+    incoming.style.transition = '';
+    incoming.classList.add('is-active');
+    index = next;
+  }, 2500);
 })();
 </script>
 </body>
