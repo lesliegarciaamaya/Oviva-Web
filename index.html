@@ -33,7 +33,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .wl-thanks p{margin:0;font-size:1.05rem;line-height:1.6;color:#4A3540}
 .wl-thanks .wl-thanks-title{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;color:#2A1A22}
 @media (max-width:640px){header nav{gap:16px!important}section,footer,header{padding-left:20px!important;padding-right:20px!important}}
-.mission{position:relative;margin:0;max-width:36rem;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.4;letter-spacing:-0.012em;color:#2A1A22;text-wrap:pretty}
+.mission{position:relative;margin:0;max-width:40rem;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.4;letter-spacing:-0.012em;color:#2A1A22;text-wrap:pretty}
+.mission-keep{white-space:normal}
+@media (min-width:360px){.mission-keep{white-space:nowrap}}
+@media (max-width:1099px){.mission{max-width:none}}
+@media (max-width:420px){.mission{font-size:1.35rem}}
 .mission-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .mission-static{display:none}
 .mission-cycle{display:inline-grid;align-items:baseline;justify-items:end;vertical-align:baseline}
@@ -42,6 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .mission-word.is-exit{opacity:0;transform:translateY(-.2em)}
 @media (prefers-reduced-motion:reduce){
 .mission-static{display:inline;font-style:italic;font-weight:400;color:#C2604A}
+.mission-keep{white-space:normal}
 .mission-cycle{display:none}
 .mission-word{transition:none;transform:none}
 }
@@ -71,7 +76,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.75rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.025em; color: #2A1A22">Specialized <span style="color: #C2604A">mental health care</span> for women during&nbsp;<em style="font-style: italic; color: #2A1A22">pivotal life stages.</em></h1>
 <p class="mission">
 <span class="mission-sr">Oviva connects you to mental health experts, a community of peers who've walked similar paths and an always on AI-coach to support, lift and guide you through your fertility, pregnancy, postpartum, or perimenopause journey.</span>
-<span class="mission-visual" aria-hidden="true">Oviva connects you to mental health experts, a community of peers who've walked similar paths and an always on AI-coach to support, lift and guide you through your <span class="mission-static">fertility, pregnancy, postpartum, or perimenopause</span><span class="mission-cycle"><span class="mission-word is-active">fertility</span><span class="mission-word">pregnancy</span><span class="mission-word">postpartum</span><span class="mission-word">perimenopause</span></span> journey.</span>
+<span class="mission-visual" aria-hidden="true">Oviva connects you to mental health experts, a community of peers who've walked similar paths and an always on AI-coach to support, lift and guide you through <span class="mission-keep">your <span class="mission-static">fertility, pregnancy, postpartum, or perimenopause</span><span class="mission-cycle"><span class="mission-word is-active">fertility</span><span class="mission-word">pregnancy</span><span class="mission-word">postpartum</span><span class="mission-word">perimenopause</span></span> journey.</span></span>
 </p>
 <div aria-hidden="true" style="width: 72px; height: 2px; border-radius: 2px; background: #F4A08A"></div>
 
