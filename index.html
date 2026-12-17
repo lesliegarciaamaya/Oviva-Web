@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .wl-thanks .wl-thanks-title{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;color:#2A1A22}
 @media (max-width:640px){header nav{gap:16px!important}section,footer,header{padding-left:20px!important;padding-right:20px!important}}
 .mission{position:relative;margin:1.75rem 0 0;max-width:40rem;font-family:'Fraunces',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(1.5rem,2.2vw,1.95rem);line-height:1.55;letter-spacing:-0.014em;color:#8E3A5F;text-wrap:pretty}
-.mission-kicker{display:block;width:max-content;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #C2604A;font-family:'DM Sans',system-ui,sans-serif;font-style:normal;font-weight:600;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#A6466F}
+.mission::before{content:"";display:block;width:103px;height:0;border-top:2px solid #C2604A;margin:0 0 14px}
 .mission-mark{font-style:normal;font-weight:500;color:#8E3A5F}
 @media (max-width:640px){.mission{margin-top:0.85rem}}
 .mission-keep{white-space:normal}
@@ -79,7 +79,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.75rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.025em; color: #2A1A22">Specialized <span style="color: #C2604A">mental health care</span> for women during&nbsp;<em style="font-style: italic; color: #2A1A22">pivotal life stages.</em></h1>
 <p class="mission">
-<span class="mission-kicker" aria-hidden="true">Our mission</span>
 <span class="mission-sr">Oviva connects you to mental health experts, a community of peers who have walked similar paths and an always on AI-coach to support and empower you while navigating fertility, pregnancy, postpartum, or perimenopause.</span>
 <span class="mission-visual" aria-hidden="true">Oviva connects you to <span class="mission-mark">mental health experts</span>, <span class="mission-mark">a community of peers</span> who have walked similar paths and an <span class="mission-mark">always on AI-coach</span> to support and empower you while <span class="mission-keep">navigating <span class="mission-static">fertility, pregnancy, postpartum, or perimenopause.</span><span class="mission-cycle"><span class="mission-word is-active">fertility.</span><span class="mission-word">pregnancy.</span><span class="mission-word">postpartum.</span><span class="mission-word">perimenopause.</span></span></span></span>
 </p>
